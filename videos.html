@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الدروس – العلوم المتكاملة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* خلي الدروس على شكل Grid */
+    .section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 100px 20px 20px 20px; /* خلي مساحة من فوق بسبب الهيدر */
+    }
+
+    .lesson-card {
+      background: #fff; /* خلفية أبيض لطيف */
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      height: 300px;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .lesson-img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .lesson-title {
+      font-size: 16px;
+      margin: 5px 0;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #1f2937;
+    }
+
+    .btn {
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: #4338ca;
+    }
+
+    /* Dark Mode */
+    body.dark {
+      background: #111827;
+      color: #f3f4f6;
+    }
+
+    body.dark .lesson-card {
+      background: #1f2937;
+      color: #f3f4f6;
+    }
+
+    body.dark .btn {
+      background: #6366f1;
+    }
+  </style>
+</head>
+<body class="login-body">
+
+<header>
+  <h3>الدروس – العلوم المتكاملة</h3>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="dashboard.html">لوحة التحكم</a>
+    <a href="exams.html">الامتحانات</a>
+    <a href="profile.html">الملف الشخصي</a>
+    <button id="modeToggle">🌙</button>
+  </nav>
+</header>
+
+<div class="section">
+
+  <!-- الدرس الأول -->
+  <div class="lesson-card">
+    <img src="images/lesson1.jpg" alt="صورة الدرس" class="lesson-img">
+    <h3 class="lesson-title">الدرس الأول: الحركة</h3>
+    <button class="btn" onclick="watchLesson('lesson1')">مشاهدة الدرس</button>
+  </div>
+
+  <!-- الدرس الثاني -->
+  <div class="lesson-card">
+    <img src="images/lesson2.jpg" alt="صورة الدرس" class="lesson-img">
+    <h3 class="lesson-title">الدرس الثاني: القوى</h3>
+    <button class="btn" onclick="watchLesson('lesson2')">مشاهدة الدرس</button>
+  </div>
+
+  <!-- الدرس الثالث -->
+  <div class="lesson-card">
+    <img src="images/lesson3.jpg" alt="صورة الدرس" class="lesson-img">
+    <h3 class="lesson-title">الدرس الثالث: الطاقة</h3>
+    <button class="btn" onclick="watchLesson('lesson3')">مشاهدة الدرس</button>
+  </div>
+
+</div>
+
+<script>
+  function watchLesson(lessonId){
+    localStorage.setItem(lessonId, "watched");
+    alert("✅ تم تسجيل مشاهدة الدرس");
+  }
+
+  // Dark / Light Mode
+  const toggle = document.getElementById("modeToggle");
+  if(localStorage.getItem("mode") === "dark"){
+    document.body.classList.add("dark");
+    toggle.innerText = "☀️";
+  }
+  toggle.onclick = () => {
+    document.body.classList.toggle("dark");
+    if(document.body.classList.contains("dark")){
+      localStorage.setItem("mode","dark");
+      toggle.innerText="☀️";
+    } else {
+      localStorage.setItem("mode","light");
+      toggle.innerText="🌙";
+    }
+  };
+</script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>لوحة الطالب</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<body>
+
+<script>
+if(!localStorage.getItem("username")){
+  window.location.href = "login.html";
+}
+</script>
+
+
+<header>
+  <h3>لوحة الطالب – مستر أحمد هشام</h3>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="videos.html">الدروس</a>
+    <a href="exams.html">الامتحانات</a>
+    <a href="profile.html">الملف الشخصي</a>
+    <button id="modeToggle">🌙</button>
+  </nav>
+</header>
+<!-- رسالة تحفيزية -->
+<div class="typing-box">
+  <p id="typingText"></p>
+</div>
+
+<div class="section">
+<!-- بيانات الطالب -->
+<div class="card">
+  <h2>👤 بيانات الطالب</h2>
+  <p>الاسم: <strong><span id="usernameDisplay"></span></strong></p>
+  <p>المحافظة: <strong><span id="govDisplay"></span></strong></p>
+  <p>مجموعة اليوم: <strong><span id="groupDayDisplay"></span></strong></p>
+</div>
+
+  <!-- Progress -->
+  <div class="card">
+    <h2>📊 نسبة التقدم</h2>
+
+    <div style="background:#1f2937;border-radius:10px;overflow:hidden">
+      <div id="progressBar"
+           style="width:0%;background:#4f46e5;padding:10px 0;text-align:center;color:white;">
+        0%
+      </div>
+    </div>
+  </div>
+
+  <!-- Badges -->
+  <div class="card">
+    <h2>🏅 الشارات</h2>
+    <p id="physicsBadge">🔒 شارة الفيزياء</p>
+  </div>
+
+  <!-- Achievements -->
+  <div class="card">
+    <h2>🎉 الإنجازات</h2>
+    <p id="achievements">0</p>
+  </div>
+
+</div>
+
+
+<script src="js/mode.js"></script>
+
+<script>
+  // جلب نسبة التقدم
+  let progress = localStorage.getItem("progress");
+  if(progress === null){
+    progress = 0;
+  }
+
+  const bar = document.getElementById("progressBar");
+  bar.style.width = progress + "%";
+  bar.innerText = progress + "%";
+
+  // فتح شارة الفيزياء
+  const physics = localStorage.getItem("physicsBadge");
+  if(physics === "true"){
+    document.getElementById("physicsBadge").innerText =
+      "🏅 شارة الفيزياء (مفتوحة)";
+  }
+
+  // عداد الإنجازات
+  let achievements = localStorage.getItem("achievements");
+  if(achievements === null){
+    achievements = 0;
+  }
+
+  document.getElementById("achievements").innerText =
+    "عدد الإنجازات: " + achievements;
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("usernameDisplay").innerText =
+    localStorage.getItem("username") || "غير مسجل";
+
+  document.getElementById("govDisplay").innerText =
+    localStorage.getItem("govName") || "غير محددة";
+
+  document.getElementById("groupDayDisplay").innerText =
+    localStorage.getItem("groupDay") || "غير محدد";
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  // حماية: لو مش مسجل يرجعه لصفحة الدخول
+  if(!localStorage.getItem("username")){
+    window.location.href = "login.html";
+    return;
+  }
+
+  // اسم الطالب
+  const name = localStorage.getItem("username");
+  document.querySelector("h3").innerText =
+    "لوحة الطالب – " + name;
+
+  // نسبة التقدم
+  let progress = Number(localStorage.getItem("progress")) || 0;
+  const bar = document.getElementById("progressBar");
+  bar.style.width = progress + "%";
+  bar.innerText = progress + "%";
+
+  // الإنجازات
+  let achievements = Number(localStorage.getItem("achievements")) || 0;
+  document.getElementById("achievements").innerText =
+    "عدد الإنجازات: " + achievements;
+
+  // الشارات
+  if(localStorage.getItem("physicsBadge") === "true"){
+    document.getElementById("physicsBadge").innerText =
+      "🏅 شارة الفيزياء (مفتوحة)";
+  }
+
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  let username = localStorage.getItem("username");
+  if(!username){
+    username = "بطل";
+  }
+
+  const text = "💪 شد حيلك يا " + username + "، النجاح مستنيك!";
+  const typingElement = document.getElementById("typingText");
+
+  let i = 0;
+
+  function typeText(){
+    if(i < text.length){
+      typingElement.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeText, 80);
+    }
+  }
+
+  typeText();
+});
+</script>
+<script>
+localStorage.setItem("subscription", "free"); 
+// غير free إلى premium لو عايز تفتح كل الدروس
+</script>
+
+</body>
+</html>

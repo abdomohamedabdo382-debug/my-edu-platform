@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الملف الشخصي</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<body>
+
+<script>
+if(!localStorage.getItem("username")){
+  window.location.href = "login.html";
+}
+</script>
+
+<header>
+  <h3>الملف الشخصي – مستر أحمد هشام</h3>
+  <nav>
+    <a href="dashboard.html" class="nav-btn">لوحة التحكم</a>
+    <a href="videos.html" class="nav-btn">الدروس</a>
+    <a href="exams.html" class="nav-btn">الامتحانات</a>
+    <a href="profile.html" class="nav-btn">الملف الشخصي</a>
+    <button id="modeToggle">🌙</button>
+  </nav>
+</header>
+
+<div class="section">
+
+  <!-- معلومات الطالب -->
+  <div class="card">
+    <h2>👤 معلوماتي</h2>
+    <img src="images/profile-pic.png" alt="صورة الطالب" class="profile-pic">
+
+    <!-- الاسم -->
+    <p><strong>الاسم:</strong> <span id="profileName">---</span></p>
+
+    <!-- المحافظة -->
+    <p id="govName" style="margin-top:10px;color:gray;font-size:15px">
+      المحافظة: ---
+    </p>
+
+    <!-- مجموعة اليوم -->
+    <p id="dayGroup" style="margin-top:5px;color:gray;font-size:15px">
+      مجموعة اليوم: ---
+    </p>
+
+    <p><strong>البريد الإلكتروني:</strong> ahmed@example.com</p>
+    <button class="btn btn-success">تعديل البيانات</button>
+  </div>
+
+  <!-- الشارات والإنجازات -->
+  <div class="card">
+    <h2>🏅 الشارات والإنجازات</h2>
+    <div class="badges">
+      <span>🔒 شارة الفيزياء</span>
+      <span>🔒 شارة الكيمياء</span>
+      <span>🔒 شارة الأحياء</span>
+    </div>
+    <p>عدد الإنجازات: <span id="achievements">0</span></p>
+  </div>
+
+  <!-- الإعدادات -->
+  <div class="card">
+    <h2>⚙️ الإعدادات</h2>
+    <button class="btn btn-warning" id="changePasswordBtn">تغيير كلمة المرور</button>
+    <button class="btn btn-danger" id="logoutBtn">تسجيل الخروج</button>
+  </div>
+
+</div>
+
+<script src="js/mode.js"></script>
+<script>
+  // عرض بيانات المستخدم من LocalStorage
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("profileName").innerText = localStorage.getItem("username") || "---";
+    document.getElementById("govName").innerText = "المحافظة: " + (localStorage.getItem("govName") || "---");
+    document.getElementById("dayGroup").innerText = "مجموعة اليوم: " + (localStorage.getItem("groupDay") || "---");
+
+    // تحديث عدد الإنجازات تلقائياً
+    let achievements = localStorage.getItem("achievements") || 0;
+    document.getElementById("achievements").innerText = achievements;
+  });
+
+  // تسجيل الخروج
+  const logoutBtn = document.getElementById("logoutBtn");
+  logoutBtn.addEventListener("click", () => {
+    localStorage.removeItem("username");
+    localStorage.removeItem("govName");
+    localStorage.removeItem("groupDay");
+    localStorage.removeItem("progress");
+    localStorage.removeItem("physicsBadge");
+    localStorage.removeItem("achievements");
+    window.location.href = "login.html";
+  });
+</script>
+
+</body>
+</html>

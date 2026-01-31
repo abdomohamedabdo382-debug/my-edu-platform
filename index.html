@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>منصة مستر أحمد هشام</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* تعديل مكان الزر في الصفحة الرئيسية */
+    #modeToggle {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #4f46e5;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #modeToggle:hover {
+      transform: scale(1.1);
+      background: #6366f1;
+    }
+
+    .profile-box {
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .profile-box img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid #4f46e5;
+      object-fit: cover;
+      transition: 0.3s;
+    }
+
+    .profile-box img:hover {
+      transform: scale(1.05);
+    }
+
+    .profile-box h2 {
+      margin: 10px 0 5px;
+    }
+
+    .profile-box p {
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h3>منصة مستر أحمد هشام</h3>
+  <nav>
+    <a href="dashboard.html" class="nav-btn">لوحة التحكم</a>
+    <a href="videos.html" class="nav-btn">الدروس</a>
+    <a href="exams.html" class="nav-btn">الامتحانات</a>
+    <a href="profile.html" class="nav-btn">الملف الشخصي</a>
+  </nav>
+</header>
+
+<!-- زرار Dark / Light -->
+<button id="modeToggle">🌙</button>
+
+<div class="profile-box">
+  <img src="images/IMG-20250925-WA0047.jpg" alt="Mr Ahmed Hesham">
+  <h2>مستر أحمد هشام</h2>
+  <p>مدرس العلوم المتكاملة</p>
+</div>
+
+<div class="section">
+  <div class="card">
+    <h2>مرحبًا بك في منصة العلوم المتكاملة</h2>
+    <p>تعلم – اختبر – تطور</p>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const toggle = document.getElementById("modeToggle");
+    if(!toggle) return;
+
+    // تحميل الوضع المحفوظ
+    if(localStorage.getItem("mode") === "dark"){
+      document.body.classList.add("dark");
+      toggle.innerText = "☀️";
+    } else {
+      toggle.innerText = "🌙";
+    }
+
+    // عند الضغط على الزر
+    toggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      if(document.body.classList.contains("dark")){
+        localStorage.setItem("mode","dark");
+        toggle.innerText = "☀️";
+      } else {
+        localStorage.setItem("mode","light");
+        toggle.innerText = "🌙";
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

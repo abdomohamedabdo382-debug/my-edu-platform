@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الامتحانات – منصة مستر أحمد هشام</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* تعديل nav بحيث يكون الزرار جنب بعضها */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px; /* مسافة بين الزرار */
+    }
+
+    #modeToggle {
+      width: 40px;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .card {
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h3>الامتحانات – العلوم المتكاملة</h3>
+  <nav>
+    <a href="index.html" class="nav-btn">الرئيسية</a>
+    <button id="modeToggle" class="nav-btn">🌙</button>
+  </nav>
+</header>
+
+<div class="section">
+
+  <!-- امتحان الدرس الأول -->
+  <div class="card">
+  <h3>📝 امتحان الدرس الأول</h3>
+  <p id="status1">🔒 سيتم فتح الامتحان بعد مشاهدة الدرس</p>
+
+  <button id="examBtn" class="btn btn-warning" disabled>
+  🔒 الامتحان مقفول – شاهد الدرس أولًا
+</button>
+
+</div>
+
+
+  <!-- امتحان الدرس الثاني -->
+  <div class="card">
+    <h3>📗 امتحان الدرس الثاني: الذرات</h3>
+    <p>لم يتم فتح الامتحان بعد</p>
+
+    <button class="btn btn-warning" disabled style="opacity:0.6; cursor:not-allowed;">
+      🔒 سيتم فتح الامتحان بعد مشاهدة الدرس
+    </button>
+  </div>
+
+  <!-- امتحان الدرس الثالث -->
+  <div class="card">
+    <h3>📙 امتحان الدرس الثالث: الخلايا</h3>
+    <p>لم يتم فتح الامتحان بعد</p>
+
+    <button class="btn btn-warning" disabled style="opacity:0.6; cursor:not-allowed;">
+      🔒 سيتم فتح الامتحان بعد مشاهدة الدرس
+    </button>
+  </div>
+
+</div>
+
+
+<!-- زر الرجوع للصفحة الرئيسية -->
+<div style="padding:20px;">
+  <a href="index.html" class="btn btn-warning">
+    🏠 العودة للرئيسية
+  </a>
+</div>
+
+<!-- Dark / Light Mode -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const toggle = document.getElementById("modeToggle");
+  if(!toggle) return;
+
+  // تحميل الوضع المحفوظ
+  if(localStorage.getItem("mode") === "dark"){
+    document.body.classList.add("dark");
+    toggle.innerText = "☀️";
+  } else {
+    toggle.innerText = "🌙";
+  }
+
+  toggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    if(document.body.classList.contains("dark")){
+      localStorage.setItem("mode","dark");
+      toggle.innerText = "☀️";
+    } else {
+      localStorage.setItem("mode","light");
+      toggle.innerText = "🌙";
+    }
+  });
+});
+
+// تسجيل الامتحان لكل درس
+function registerExam(lessonId) {
+  localStorage.setItem(lessonId + "_exam", "registered");
+  alert("✅ تم التسجيل في امتحان " + lessonId);
+}
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if(localStorage.getItem("lesson1") === "watched"){
+    const btn = document.getElementById("exam1");
+    const status = document.getElementById("status1");
+
+    btn.disabled = false;
+    btn.classList.remove("btn-warning");
+    btn.classList.add("btn-success");
+    btn.innerText = "▶️ دخول الامتحان";
+    status.innerText = "✅ الامتحان متاح";
+  }
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const examBtn = document.getElementById("examBtn");
+
+  if (localStorage.getItem("lesson1") === "done") {
+    examBtn.disabled = false;
+    examBtn.className = "btn btn-success";
+    examBtn.innerText = "📝 دخول الامتحان";
+    examBtn.onclick = function () {
+      alert("🎉 دخلت الامتحان");
+    };
+  }
+});
+</script>
+
+</body>
+</html>

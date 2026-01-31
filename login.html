@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تسجيل الدخول</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="login-body">
+
+<div class="section" style="min-height:100vh;display:flex;align-items:center;justify-content:center;">
+
+  <div class="card login-card" style="width:380px;position:relative;">
+
+    <!-- زر الوضع الليلي -->
+    <button id="modeToggle"
+      style="position:absolute;top:15px;left:15px;border:none;border-radius:8px;
+      width:32px;height:32px;cursor:pointer;">🌙</button>
+
+    <h2 style="text-align:center;">🔐 تسجيل الدخول</h2>
+    <p style="text-align:center;color:gray;">منصة مستر أحمد هشام</p>
+
+    <input id="username" type="text" placeholder="اسم المستخدم"
+      style="width:100%;padding:12px;margin:10px 0;border-radius:10px;border:none;">
+
+    <input id="password" type="password" placeholder="كلمة المرور"
+      style="width:100%;padding:12px;margin:10px 0;border-radius:10px;border:none;">
+
+    <input id="phone" type="tel" placeholder="رقم الهاتف"
+      style="width:100%;padding:12px;margin:10px 0;border-radius:10px;border:none;">
+
+    <select id="govSelect"
+      style="width:100%;padding:12px;margin:10px 0;border-radius:10px;border:none;">
+      <option value="">اختر محافظتك</option>
+      <option>القاهرة</option>
+      <option>الجيزة</option>
+      <option>الإسكندرية</option>
+      <option>الدقهلية</option>
+      <option>الشرقية</option>
+      <option>المنوفية</option>
+      <option>أسيوط</option>
+      <option>أسوان</option>
+      <option>سوهاج</option>
+      <option>قنا</option>
+    </select>
+
+    <select id="groupDay"
+      style="width:100%;padding:12px;margin:10px 0;border-radius:10px;border:none;">
+      <option value="">اختر مجموعة اليوم</option>
+      <option>السبت</option>
+      <option>الأحد</option>
+      <option>الإثنين</option>
+      <option>الثلاثاء</option>
+      <option>الأربعاء</option>
+      <option>الخميس</option>
+      <option>الجمعة</option>
+    </select>
+
+    <button id="loginBtn" class="btn" style="width:100%;">دخول</button>
+
+    <button id="guestBtn" class="btn btn-success"
+      style="width:100%;margin-top:10px;">دخول تجريبي</button>
+
+    <p style="margin-top:15px;text-align:center;font-size:14px;">
+      أول مرة هنا؟
+      <a href="register.html" style="color:#2563eb;font-weight:bold;">
+        تسجيل حساب جديد
+      </a>
+    </p>
+
+  </div>
+</div>
+
+<script>
+document.getElementById("loginBtn").addEventListener("click", function () {
+
+  const usernameValue = document.getElementById("username").value.trim();
+  const passwordValue = document.getElementById("password").value.trim();
+  const phoneValue    = document.getElementById("phone").value.trim();
+  const govValue      = document.getElementById("govSelect").value;
+  const dayValue      = document.getElementById("groupDay").value;
+
+  if(
+    usernameValue === "" ||
+    passwordValue === "" ||
+    phoneValue === "" ||
+    govValue === "" ||
+    dayValue === ""
+  ){
+    alert("من فضلك املأ كل البيانات");
+    return;
+  }
+
+  // حفظ البيانات
+  localStorage.setItem("username", usernameValue);
+  localStorage.setItem("password", passwordValue);
+  localStorage.setItem("phone", phoneValue);
+  localStorage.setItem("governorate", govValue);
+  localStorage.setItem("groupDay", dayValue);
+
+  // التحويل
+  window.location.href = "dashboard.html";
+});
+
+// دخول تجريبي
+document.getElementById("guestBtn").addEventListener("click", function () {
+  localStorage.clear();
+  localStorage.setItem("username", "Guest");
+  window.location.href = "dashboard.html";
+});
+
+// Dark Mode
+const toggle = document.getElementById("modeToggle");
+if(localStorage.getItem("mode") === "dark"){
+  document.body.classList.add("dark");
+  toggle.innerText = "☀️";
+}
+toggle.onclick = () => {
+  document.body.classList.toggle("dark");
+  localStorage.setItem(
+    "mode",
+    document.body.classList.contains("dark") ? "dark" : "light"
+  );
+};
+</script>
+
+
+</body>
+</html>
